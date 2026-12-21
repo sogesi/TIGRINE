@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+            <menuitem id="seller_service_request_portal_menu" name="Demande Clients"
+                      parent="odoo_marketplace.wk_seller_dashboard"
+                      groups="odoo_marketplace.marketplace_draft_seller_group"
+                      action="sgs_service_request_portal.action_service_request" sequence="30"/>
+    </data>
+
+</odoo>

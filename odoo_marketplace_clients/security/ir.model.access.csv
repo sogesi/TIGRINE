@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+service_request_portal_seller,service_request_portal_seller,sgs_service_request_portal.model_service_request,odoo_marketplace.marketplace_draft_seller_group,1,1,1,0
+access_ir_ui_view_seller_edit,access_ir_ui_view_seller_edit,base.model_ir_ui_view,odoo_marketplace.marketplace_seller_group,1,1,1,0

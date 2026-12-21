@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_request_user,service.request.user,model_service_request,group_service_request_user,1,1,1,0
+access_service_request_manager,service.request.manager,model_service_request,group_service_request_manager,1,1,1,1
+access_service_request_portal,service.request.portal,model_service_request,base.group_portal,1,1,1,0
+access_service_request_public,service.request.public,model_service_request,base.group_public,1,0,0,0
+
+access_service_request_user_seller,service.request.user.seller,model_service_request,group_service_request_seller,1,0,1,0
+
+access_service_request_proposal_user,service.request.proposal.user,model_service_request_proposal,base.group_portal,1,0,0,0
+access_service_request_proposal_seller,service.request.proposal.seller,model_service_request_proposal,group_service_request_seller,1,1,1,1
+access_service_request_proposal_manager,service.request.proposal.manager,model_service_request_proposal,group_service_request_manager,1,1,1,1

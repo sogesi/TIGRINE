@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_service_request_root"
+              name="Demandes de service"
+              sequence="10"
+              web_icon="sgs_service_request_portal,static/description/icon.png"
+              groups="sgs_service_request_portal.group_service_request_user"/>
+
+    <!-- Submenu -->
+    <menuitem id="menu_service_request_requests"
+              name="Demandes"
+              parent="menu_service_request_root"
+              action="action_service_request"
+              sequence="10"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_service_request_config"
+              name="Configuration"
+              parent="menu_service_request_root"
+              sequence="100"
+              groups="sgs_service_request_portal.group_service_request_manager"/>
+
+</odoo>

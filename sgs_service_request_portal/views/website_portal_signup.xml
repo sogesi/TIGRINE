@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On hérite du formulaire standard /web/signup -->
+    <template id="auth_signup_extend" inherit_id="auth_signup.signup">
+        <xpath expr="//form" position="inside">
+
+            <div class="form-group mb-3">
+                <label for="nis">N.I.S</label>
+                <input type="text" name="nis" id="nis" class="form-control"
+                       placeholder="Numéro d'identification statistique"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="nif">N.I.F</label>
+                <input type="text" name="nif" id="nif" class="form-control"
+                       placeholder="Numéro d'identification fiscale"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="fax">Fax</label>
+                <input type="text" name="fax" id="fax" class="form-control"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="forme_juridique_id">Forme juridique</label>
+                <select name="forme_juridique_id" id="forme_juridique_id" class="form-control">
+                    <t t-foreach="request.env['forme.juridique'].sudo().search([])" t-as="fj">
+                        <option t-att-value="fj.id">
+                            <t t-esc="fj.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+
+            <!--            <div class="form-group mb-3">-->
+            <!--                <label for="activity_code_id">Code d'activité</label>-->
+            <!--                <select name="activity_code_id" id="activity_code_id" class="form-control" multiple="multiple">-->
+            <!--                    <t t-foreach="request.env['activity.code'].sudo().search([])" t-as="ac">-->
+            <!--                        <option t-att-value="ac.id"><t t-esc="ac.name"/></option>-->
+            <!--                    </t>-->
+            <!--                </select>-->
+            <!--            </div>-->
+
+            <!-- Adresse -->
+            <div class="form-group mb-3">
+                <label for="street">Adresse</label>
+                <input type="text" name="street" id="street" class="form-control" placeholder="Rue / adresse complète"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="street2">Complément d’adresse</label>
+                <input type="text" name="street2" id="street2" class="form-control"
+                       placeholder="Appartement, étage, etc."/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="zip">Code postal</label>
+                <input type="text" name="zip" id="zip" class="form-control"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="city">Commune / Ville</label>
+                <input type="text" name="city" id="city" class="form-control"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="state_id">Wilaya</label>
+                <select name="state_id" id="state_id" class="form-control">
+                    <t t-foreach="request.env['res.country.state'].sudo().search([])" t-as="st">
+                        <option t-att-value="st.id">
+                            <t t-esc="st.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="country_id">Pays</label>
+                <select name="country_id" id="country_id" class="form-control">
+                    <t t-foreach="request.env['res.country'].sudo().search([])" t-as="ct">
+                        <option t-att-value="ct.id"
+                                t-att-selected="ct.id == request.env.ref('base.dz').id if 'base.dz' in request.env['ir.model.data'].sudo().search([]).mapped('complete_name') else False">
+                            <t t-esc="ct.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+
+
+        </xpath>
+    </template>
+</odoo>

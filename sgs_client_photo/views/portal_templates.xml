@@ -1,0 +1,33 @@
+<odoo>
+    <!-- Website template: profile photo upload form -->
+    <template id="template_profile_photo_form" name="Profile Photo Upload" inherit_id="portal.portal_my_details">
+        <xpath expr="//form" position="before">
+            <div class="s_eg_profile_photo_wrapper">
+                <t t-if="user_id">
+                    <div class="current-profile-photo">
+                        <t t-if="user_id.partner_id.image_1920">
+                            <img t-att-src="image_data_uri(user_id.partner_id.image_1920)" alt="Profile Photo"
+                                 class="eg-profile-photo-preview"/>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="current-profile-photo">
+                        <img src="" alt="No photo" class="eg-profile-photo-preview"/>
+                    </div>
+                </t>
+                <form id="eg_profile_photo_form" action="/my/profile_photo/upload" method="post"
+                      enctype="multipart/form-data" class="o_form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="form-group w-50">
+                        <label for="image_1920">Upload new profile photo (PNG/JPG)</label>
+                        <input type="file" name="image_1920" id="image_1920" accept="image/*" class="form-control"/>
+                    </div>
+                    <div class="form-group mt-2">
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </xpath>
+    </template>
+</odoo>

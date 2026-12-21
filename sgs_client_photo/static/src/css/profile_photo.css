@@ -1,0 +1,13 @@
+.s_eg_profile_photo_wrapper {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.current-profile-photo {
+    margin-bottom: 10px;
+}
+.eg-profile-photo-preview {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 6px;
+    border: 1px solid #e6e6e6;
+}

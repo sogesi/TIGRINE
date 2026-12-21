@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- Portal Menu Entry -->
+    <template id="portal_my_home_menu_service_request" name="Portal layout : service request menu entries"
+              inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'service_request' or service_request"
+                t-attf-class="breadcrumb-item #{'active ' if not service_request else ''}">
+                <a t-if="service_request" t-attf-href="/my/service_requests?{{ keep_query() }}">
+                    Demandes de service
+                </a>
+                <t t-else="">Demandes de service</t>
+            </li>
+            <li t-if="service_request" class="breadcrumb-item active">
+                <span t-field="service_request.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Portal My Home : Add service requests counter -->
+    <template id="portal_my_home_service_request" name="Portal My Home : service request entries"
+              inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Demandes de service</t>
+                <t t-set="url" t-value="'/my/service_requests'"/>
+                <t t-set="placeholder_count" t-value="'service_request_count'"/>
+            </t>
+            <div class="mb-3">
+                <a href="/my/service_requests/new" class="btn btn-primary">
+                    <i class="fa fa-plus"/>
+                    Nouvelle demande
+                </a>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Portal : Service Requests List -->
+    <template id="portal_my_service_requests" name="Mes demandes de service">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Demandes de service</t>
+            </t>
+
+            <div class="o_portal_my_doc_table">
+                <t t-if="not service_requests">
+                    <div class="alert alert-warning" role="alert">
+                        Aucune demande de service trouvée.
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="mb-3">
+                        <a href="/my/service_requests/new" class="btn btn-primary">
+                            <i class="fa fa-plus"/>
+                            Nouvelle demande
+                        </a>
+                    </div>
+                    <table class="table table-hover o_portal_my_doc_table">
+                        <thead>
+                            <tr class="active">
+                                <th>Numéro</th>
+                                <th>Titre</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th class="text-center">État</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="service_requests" t-as="request">
+                                <tr>
+                                    <td>
+                                        <a t-attf-href="/my/service_requests/#{request.id}">
+                                            <t t-esc="request.name"/>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <t t-esc="request.title"/>
+                                    </td>
+                                    <td>
+                                        <t t-if="request.service_type == 'technical'">Support Technique</t>
+                                        <t t-elif="request.service_type == 'maintenance'">Maintenance</t>
+                                        <t t-elif="request.service_type == 'information'">Information</t>
+                                        <t t-else="">Autre</t>
+                                    </td>
+                                    <td>
+                                        <span t-field="request.date_requested"
+                                              t-options='{"widget": "datetime", "format": "dd/MM/yyyy HH:mm"}'/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-if="request.state == 'draft'"
+                                              class="badge badge-secondary">Brouillon
+                                        </span>
+                                        <span t-elif="request.state == 'submitted'"
+                                              class="badge badge-info">Soumis
+                                        </span>
+                                        <span t-elif="request.state == 'in_progress'"
+                                              class="badge badge-warning">En cours
+                                        </span>
+                                        <span t-elif="request.state == 'done'"
+                                              class="badge badge-success">Terminé
+                                        </span>
+                                        <span t-elif="request.state == 'cancelled'"
+                                              class="badge badge-dark">Annulé
+                                        </span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+            <div t-if="pager" class="o_portal_pager text-center">
+                <t t-call="portal.pager"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- Portal : Service Request Page -->
+    <template id="portal_service_request_page" name="Demande de service Portail">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_record_layout">
+                <t t-set="card_header">
+                    <div class="row no-gutters">
+                        <div class="col-12">
+                            <h5 class="d-flex mb-1 mb-md-0">
+                                <span t-field="service_request.name" class="mr-2"/>
+                                <small class="text-muted d-none d-md-inline">(#<span t-field="service_request.id"/>)
+                                </small>
+                            </h5>
+                        </div>
+                    </div>
+                </t>
+                <t t-set="card_body">
+                    <div class="row mb-4">
+                        <div class="col-12 col-md-6 mb-3">
+                            <strong>État:</strong>
+                            <span t-if="service_request.state == 'draft'"
+                                  class="badge badge-secondary">Brouillon
+                            </span>
+                            <span t-elif="service_request.state == 'submitted'"
+                                  class="badge badge-info">Soumis
+                            </span>
+                            <span t-elif="service_request.state == 'in_progress'"
+                                  class="badge badge-warning">En cours
+                            </span>
+                            <span t-elif="service_request.state == 'done'"
+                                  class="badge badge-success">Terminé
+                            </span>
+                            <span t-elif="service_request.state == 'cancelled'"
+                                  class="badge badge-dark">Annulé
+                            </span>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <strong>Priorité:</strong>
+                            <t t-if="service_request.priority == '0'">
+                                <span class="fa fa-star-o"/>
+                                Faible
+                            </t>
+                            <t t-elif="service_request.priority == '1'">
+                                <span class="fa fa-star-half-o"/>
+                                Normal
+                            </t>
+                            <t t-elif="service_request.priority == '2'">
+                                <span class="fa fa-star text-warning"/>
+                                Élevé
+                            </t>
+                            <t t-elif="service_request.priority == '3'">
+                                <span class="fa fa-star text-danger"/>
+                                Urgent
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-12 col-md-6 mb-3">
+                            <strong>Type de service:</strong>
+                            <t t-if="service_request.service_type == 'technical'">Support Technique</t>
+                            <t t-elif="service_request.service_type == 'maintenance'">Maintenance</t>
+                            <t t-elif="service_request.service_type == 'information'">Information</t>
+                            <t t-else="">Autre</t>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <strong>Date de demande:</strong>
+                            <span t-field="service_request.date_requested"
+                                  t-options='{"widget": "datetime", "format": "dd/MM/yyyy HH:mm"}'/>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4" t-if="service_request.user_id">
+                        <div class="col-12">
+                            <strong>Assigné à:</strong>
+                            <span t-field="service_request.user_id.name"/>
+                        </div>
+                    </div>
+
+                    <hr/>
+
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Titre</h5>
+                            <p t-field="service_request.title"/>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Description</h5>
+                            <p t-field="service_request.description" class="text-break"/>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4" t-if="service_request.response">
+                        <div class="col-12">
+                            <h5>Réponse</h5>
+                            <div class="alert alert-info">
+                                <p t-field="service_request.response" class="text-break mb-0"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4" t-if="service_request.attachment_ids">
+                        <div class="col-12">
+                            <h5>Pièces jointes</h5>
+                            <div class="list-group">
+                                <t t-foreach="service_request.attachment_ids" t-as="attachment">
+                                    <a t-attf-href="/web/content/#{attachment.id}?download=true"
+                                       class="list-group-item list-group-item-action">
+                                        <i class="fa fa-download mr-2"/>
+                                        <span t-field="attachment.name"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+
+            <!-- Chatter -->
+            <div id="service_request_communication" class="mt-4">
+                <h3>Historique de communication</h3>
+                <t t-call="portal.message_thread">
+                    <t t-set="object" t-value="service_request"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- Portal : Create Service Request -->
+    <template id="portal_create_service_request" name="Créer une demande de service">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-lg-8 offset-lg-2">
+                        <h2>Nouvelle demande de service</h2>
+                        <form action="/my/service_requests/create" method="post"
+                              enctype="multipart/form-data" class="mt-4">
+                            <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+
+                            <div class="form-group">
+                                <label for="title" class="col-form-label">Titre *</label>
+                                <input type="text" name="title" id="title"
+                                       class="form-control" required="required"
+                                       placeholder="Titre de votre demande"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service_type" class="col-form-label">Type de service *</label>
+                                <select name="service_type" id="service_type"
+                                        class="form-control" required="required">
+                                    <option value="">-- Sélectionnez un type --</option>
+                                    <t t-foreach="service_types" t-as="service_type">
+                                        <option t-att-value="service_type[0]">
+                                            <t t-esc="service_type[1]"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="priority" class="col-form-label">Priorité</label>
+                                <select name="priority" id="priority" class="form-control">
+                                    <t t-foreach="priorities" t-as="priority">
+                                        <option t-att-value="priority[0]"
+                                                t-att-selected="'selected' if priority[0] == '1' else None">
+                                            <t t-esc="priority[1]"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description" class="col-form-label">Description *</label>
+                                <textarea name="description" id="description"
+                                          class="form-control" rows="6" required="required"
+                                          placeholder="Décrivez votre demande en détail..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="attachments" class="col-form-label">Pièces jointes</label>
+                                <input type="file" name="attachments" id="attachments"
+                                       class="form-control-file" multiple="multiple"/>
+                                <small class="form-text text-muted">
+                                    Vous pouvez joindre plusieurs fichiers
+                                </small>
+                            </div>
+
+                            <div class="form-group mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-paper-plane"/>
+                                    Soumettre la demande
+                                </button>
+                                <a href="/my/service_requests" class="btn btn-secondary ml-2">
+                                    Annuler
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+
+    </template>
+
+</odoo>
